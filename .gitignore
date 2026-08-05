@@ -1,0 +1,11 @@
+# VS Code settings
+.vscode/
+
+# Node modules (if you ever add them)
+node_modules/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

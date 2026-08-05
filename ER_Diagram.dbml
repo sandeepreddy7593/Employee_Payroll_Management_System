@@ -1,0 +1,45 @@
+Table Departments {
+  department_id int [pk, increment]
+  department_name varchar
+  manager_name varchar
+}
+
+Table Designations {
+  designation_id int [pk, increment]
+  designation_name varchar
+}
+
+Table Employees {
+  employee_id int [pk, increment]
+  first_name varchar
+  last_name varchar
+  gender enum
+  date_of_birth date
+  email varchar
+  phone varchar
+  hire_date date
+  department_id int
+  designation_id int
+  basic_salary decimal
+}
+
+Table Attendance {
+  attendance_id int [pk, increment]
+  employee_id int
+  attendance_date date
+  status varchar
+}
+
+Table Payroll {
+  payroll_id int [pk, increment]
+  employee_id int
+  payroll_month date
+  bonus decimal
+  deductions decimal
+  net_salary decimal
+}
+
+Ref: Employees.department_id > Departments.department_id
+Ref: Employees.designation_id > Designations.designation_id
+Ref: Attendance.employee_id > Employees.employee_id
+Ref: Payroll.employee_id > Employees.employee_id
